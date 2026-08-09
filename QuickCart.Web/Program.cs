@@ -6,10 +6,16 @@ using QuickCart.Infrastructure.Persistence;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// --- Infrastructure: DbContext + EF repositories + fake gateway/email. ---
-var connectionString = builder.Configuration.GetConnectionString("QuickCart")
-                       ?? "Server=localhost;Database=QuickCart;Trusted_Connection=True;Encrypt=False";
-builder.Services.AddInfrastructure(connectionString);
+// --- EF Core DbContext: config-driven + resilient. Kept in the composition root so
+//     the connection string / provider options stay overridable (the integration tests
+//     remove this registration and re-add it against a throwaway test database). ---
+builder.Services.AddDbContext<QuickCartDbContext>(o =>
+    o.UseSqlServer(
+        builder.Configuration.GetConnectionString("Default"),
+        sql => sql.EnableRetryOnFailure()));
+
+// --- Concrete infrastructure services: EF repositories + fake gateway/email. ---
+builder.Services.AddInfrastructure();
 
 // --- Pricing engine (pure domain), registered as services. ---
 builder.Services.AddSingleton<IEnumerable<IDiscountPolicy>>(_ => new IDiscountPolicy[]
