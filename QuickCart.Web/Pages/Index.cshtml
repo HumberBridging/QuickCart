@@ -1,0 +1,39 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Catalogue";
+}
+
+<h1>Catalogue</h1>
+<p>
+    <a asp-page="/Cart" data-testid="view-cart">View cart (@Model.CartCount)</a>
+</p>
+
+<table class="table" data-testid="catalogue">
+    <thead>
+        <tr>
+            <th>Product</th>
+            <th class="text-end">Price</th>
+            <th class="text-end">Stock</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var product in Model.Products)
+        {
+            <tr data-testid="product-@product.Sku">
+                <td>@product.Name <span class="text-muted">(@product.Sku)</span></td>
+                <td class="text-end" data-testid="price-@product.Sku">@product.UnitPrice.ToString("C")</td>
+                <td class="text-end" data-testid="stock-@product.Sku">@product.Stock</td>
+                <td class="text-end">
+                    <form method="post" asp-page-handler="Add">
+                        <input type="hidden" name="sku" value="@product.Sku" />
+                        <button type="submit" class="btn btn-primary btn-sm" data-testid="add-@product.Sku">
+                            Add to cart
+                        </button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
