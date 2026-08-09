@@ -1,0 +1,40 @@
+@page
+@model CheckoutModel
+@{
+    ViewData["Title"] = "Checkout";
+}
+
+<h1>Checkout</h1>
+
+@if (Model.Error is not null)
+{
+    <div class="alert alert-danger" data-testid="checkout-error">@Model.Error</div>
+}
+
+@if (Model.CartEmpty)
+{
+    <p>Your cart is empty. <a asp-page="/Index">Back to catalogue</a>.</p>
+}
+else
+{
+    @if (Model.DiscountCode is not null)
+    {
+        <p>Discount code: <strong data-testid="checkout-discount">@Model.DiscountCode</strong></p>
+    }
+
+    <form method="post" style="max-width: 30rem;">
+        <div class="mb-3">
+            <label for="email" class="form-label">Email</label>
+            <input type="email" class="form-control" id="email" name="Email" value="@Model.Email" required />
+        </div>
+        <div class="mb-3">
+            <label for="payment-reference" class="form-label">Payment reference</label>
+            <input type="text" class="form-control" id="payment-reference" name="PaymentReference"
+                   value="@Model.PaymentReference" />
+            <div class="form-text">Use "OK" to succeed, or "DECLINE" to force a decline.</div>
+        </div>
+        <button type="submit" class="btn btn-primary" id="checkout-button" data-testid="checkout-button">
+            Place order
+        </button>
+    </form>
+}

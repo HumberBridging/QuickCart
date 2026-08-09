@@ -1,0 +1,68 @@
+@page
+@model CartModel
+@{
+    ViewData["Title"] = "Cart";
+}
+
+<h1>Your cart</h1>
+
+@if (Model.Rows.Count == 0)
+{
+    <p data-testid="cart-empty">Your cart is empty. <a asp-page="/Index">Back to catalogue</a>.</p>
+}
+else
+{
+    <table class="table" data-testid="cart-lines">
+        <thead>
+            <tr>
+                <th>Product</th>
+                <th class="text-end">Unit price</th>
+                <th class="text-end">Qty</th>
+                <th class="text-end">Line total</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var row in Model.Rows)
+            {
+                <tr data-testid="cart-row-@row.Sku">
+                    <td>@row.Name <span class="text-muted">(@row.Sku)</span></td>
+                    <td class="text-end">@row.UnitPrice.ToString("C")</td>
+                    <td class="text-end">@row.Quantity</td>
+                    <td class="text-end" data-testid="line-total-@row.Sku">@row.LineTotal.ToString("C")</td>
+                    <td class="text-end">
+                        <form method="post" asp-page-handler="Remove">
+                            <input type="hidden" name="sku" value="@row.Sku" />
+                            <button type="submit" class="btn btn-outline-danger btn-sm" data-testid="remove-@row.Sku">Remove</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <form method="post" asp-page-handler="ApplyDiscount" class="row g-2 align-items-end mb-3" style="max-width: 30rem;">
+        <div class="col-auto">
+            <label for="discount-code" class="form-label">Discount code</label>
+            <input type="text" class="form-control" id="discount-code" name="discountCode"
+                   value="@Model.DiscountCode" placeholder="SAVE10 or VIP" />
+        </div>
+        <div class="col-auto">
+            <button type="submit" class="btn btn-secondary" data-testid="apply-discount">Apply</button>
+        </div>
+    </form>
+
+    @if (Model.Summary is not null)
+    {
+        <table class="table w-auto" data-testid="order-summary">
+            <tbody>
+                <tr><th>Subtotal</th><td class="text-end" data-testid="summary-subtotal">@Model.Summary.Subtotal.ToString("C")</td></tr>
+                <tr><th>Discount</th><td class="text-end" data-testid="summary-discount">@Model.Summary.Discount.ToString("C")</td></tr>
+                <tr><th>Tax</th><td class="text-end" data-testid="summary-tax">@Model.Summary.Tax.ToString("C")</td></tr>
+                <tr><th>Total</th><td class="text-end fw-bold" data-testid="summary-total">@Model.Summary.Total.ToString("C")</td></tr>
+            </tbody>
+        </table>
+    }
+
+    <a asp-page="/Checkout" class="btn btn-primary" data-testid="proceed-to-checkout">Proceed to checkout</a>
+}
