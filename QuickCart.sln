@@ -15,6 +15,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "QuickCart.Web", "QuickCart.
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "QuickCart.IntegrationTests", "QuickCart.IntegrationTests\QuickCart.IntegrationTests.csproj", "{8069C4F3-5241-44AA-87BB-9ACACE8B277F}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "QuickCart.E2ETests", "QuickCart.E2ETests\QuickCart.E2ETests.csproj", "{2D0CC659-88F9-4027-9227-98313E2F7119}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -97,6 +99,18 @@ Global
 		{8069C4F3-5241-44AA-87BB-9ACACE8B277F}.Release|x64.Build.0 = Release|Any CPU
 		{8069C4F3-5241-44AA-87BB-9ACACE8B277F}.Release|x86.ActiveCfg = Release|Any CPU
 		{8069C4F3-5241-44AA-87BB-9ACACE8B277F}.Release|x86.Build.0 = Release|Any CPU
+		{2D0CC659-88F9-4027-9227-98313E2F7119}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2D0CC659-88F9-4027-9227-98313E2F7119}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2D0CC659-88F9-4027-9227-98313E2F7119}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{2D0CC659-88F9-4027-9227-98313E2F7119}.Debug|x64.Build.0 = Debug|Any CPU
+		{2D0CC659-88F9-4027-9227-98313E2F7119}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{2D0CC659-88F9-4027-9227-98313E2F7119}.Debug|x86.Build.0 = Debug|Any CPU
+		{2D0CC659-88F9-4027-9227-98313E2F7119}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2D0CC659-88F9-4027-9227-98313E2F7119}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2D0CC659-88F9-4027-9227-98313E2F7119}.Release|x64.ActiveCfg = Release|Any CPU
+		{2D0CC659-88F9-4027-9227-98313E2F7119}.Release|x64.Build.0 = Release|Any CPU
+		{2D0CC659-88F9-4027-9227-98313E2F7119}.Release|x86.ActiveCfg = Release|Any CPU
+		{2D0CC659-88F9-4027-9227-98313E2F7119}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
