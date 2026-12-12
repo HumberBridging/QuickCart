@@ -81,7 +81,11 @@ public sealed class QuickCartAppFixture : IAsyncLifetime
             throw new InvalidOperationException($"Playwright browser install failed (exit {installExit}).");
 
         _playwright = await Playwright.CreateAsync();
-        Browser = await _playwright.Chromium.LaunchAsync(new BrowserTypeLaunchOptions { Headless = true });
+        Browser = await _playwright.Chromium.LaunchAsync(new BrowserTypeLaunchOptions 
+        { 
+            Headless = false,
+            SlowMo = 50, // slow down for human observation; remove for CI speed
+        });
     }
 
     public async ValueTask DisposeAsync()
